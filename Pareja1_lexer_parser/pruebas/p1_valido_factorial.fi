@@ -1,0 +1,8 @@
+// Ejemplo del Anexo 1: factorial
+int n = 4;
+int fact = 1;
+while (n > 1) {
+    fact = fact * n;
+    n = n - 1;
+}
+print(fact);

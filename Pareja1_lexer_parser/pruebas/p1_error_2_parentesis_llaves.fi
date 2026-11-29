@@ -1,0 +1,9 @@
+// Errores: parentesis sin cerrar en el if y expresion incompleta
+int a = 5;
+if (a > 2 {
+    print(a);
+}
+while (a < 10) {
+    a = a + ;
+}
+print(a);

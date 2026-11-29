@@ -1,0 +1,2350 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> stmt_list
+Rule 2     stmt_list -> stmt_list stmt
+Rule 3     stmt_list -> empty
+Rule 4     empty -> <empty>
+Rule 5     type -> TYPE_INT
+Rule 6     type -> TYPE_FLOAT
+Rule 7     type -> TYPE_BOOL
+Rule 8     stmt -> type ID SEMI
+Rule 9     stmt -> type ID ASSIGN expr SEMI
+Rule 10    stmt -> ID ASSIGN expr SEMI
+Rule 11    stmt -> IF LPAREN expr RPAREN block
+Rule 12    stmt -> IF LPAREN expr RPAREN block ELSE block
+Rule 13    stmt -> WHILE LPAREN expr RPAREN block
+Rule 14    stmt -> READ LPAREN ID RPAREN SEMI
+Rule 15    stmt -> PRINT LPAREN expr RPAREN SEMI
+Rule 16    stmt -> error SEMI
+Rule 17    block -> LBRACE stmt_list RBRACE
+Rule 18    expr -> expr OR expr
+Rule 19    expr -> expr AND expr
+Rule 20    expr -> expr EQ expr
+Rule 21    expr -> expr NEQ expr
+Rule 22    expr -> expr LT expr
+Rule 23    expr -> expr LE expr
+Rule 24    expr -> expr GT expr
+Rule 25    expr -> expr GE expr
+Rule 26    expr -> expr PLUS expr
+Rule 27    expr -> expr MINUS expr
+Rule 28    expr -> expr TIMES expr
+Rule 29    expr -> expr DIVIDE expr
+Rule 30    expr -> expr MOD expr
+Rule 31    expr -> MINUS expr
+Rule 32    expr -> NOT expr
+Rule 33    expr -> LPAREN expr RPAREN
+Rule 34    expr -> INTLIT
+Rule 35    expr -> FLOATLIT
+Rule 36    expr -> TRUE
+Rule 37    expr -> FALSE
+Rule 38    expr -> ID
+
+Terminals, with rules where they appear
+
+AND                  : 19
+ASSIGN               : 9 10
+DIVIDE               : 29
+ELSE                 : 12
+EQ                   : 20
+FALSE                : 37
+FLOATLIT             : 35
+GE                   : 25
+GT                   : 24
+ID                   : 8 9 10 14 38
+IF                   : 11 12
+INTLIT               : 34
+LBRACE               : 17
+LE                   : 23
+LPAREN               : 11 12 13 14 15 33
+LT                   : 22
+MINUS                : 27 31
+MOD                  : 30
+NEQ                  : 21
+NOT                  : 32
+OR                   : 18
+PLUS                 : 26
+PRINT                : 15
+RBRACE               : 17
+READ                 : 14
+RPAREN               : 11 12 13 14 15 33
+SEMI                 : 8 9 10 14 15 16
+TIMES                : 28
+TRUE                 : 36
+TYPE_BOOL            : 7
+TYPE_FLOAT           : 6
+TYPE_INT             : 5
+WHILE                : 13
+error                : 16
+
+Nonterminals, with rules where they appear
+
+block                : 11 12 12 13
+empty                : 3
+expr                 : 9 10 11 12 13 15 18 18 19 19 20 20 21 21 22 22 23 23 24 24 25 25 26 26 27 27 28 28 29 29 30 30 31 32 33
+program              : 0
+stmt                 : 2
+stmt_list            : 1 2 17
+type                 : 8 9
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . stmt_list
+    (2) stmt_list -> . stmt_list stmt
+    (3) stmt_list -> . empty
+    (4) empty -> .
+
+    ID              reduce using rule 4 (empty -> .)
+    IF              reduce using rule 4 (empty -> .)
+    WHILE           reduce using rule 4 (empty -> .)
+    READ            reduce using rule 4 (empty -> .)
+    PRINT           reduce using rule 4 (empty -> .)
+    error           reduce using rule 4 (empty -> .)
+    TYPE_INT        reduce using rule 4 (empty -> .)
+    TYPE_FLOAT      reduce using rule 4 (empty -> .)
+    TYPE_BOOL       reduce using rule 4 (empty -> .)
+    $end            reduce using rule 4 (empty -> .)
+
+    program                        shift and go to state 1
+    stmt_list                      shift and go to state 2
+    empty                          shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> stmt_list .
+    (2) stmt_list -> stmt_list . stmt
+    (8) stmt -> . type ID SEMI
+    (9) stmt -> . type ID ASSIGN expr SEMI
+    (10) stmt -> . ID ASSIGN expr SEMI
+    (11) stmt -> . IF LPAREN expr RPAREN block
+    (12) stmt -> . IF LPAREN expr RPAREN block ELSE block
+    (13) stmt -> . WHILE LPAREN expr RPAREN block
+    (14) stmt -> . READ LPAREN ID RPAREN SEMI
+    (15) stmt -> . PRINT LPAREN expr RPAREN SEMI
+    (16) stmt -> . error SEMI
+    (5) type -> . TYPE_INT
+    (6) type -> . TYPE_FLOAT
+    (7) type -> . TYPE_BOOL
+
+    $end            reduce using rule 1 (program -> stmt_list .)
+    ID              shift and go to state 6
+    IF              shift and go to state 7
+    WHILE           shift and go to state 8
+    READ            shift and go to state 9
+    PRINT           shift and go to state 10
+    error           shift and go to state 11
+    TYPE_INT        shift and go to state 12
+    TYPE_FLOAT      shift and go to state 13
+    TYPE_BOOL       shift and go to state 14
+
+    stmt                           shift and go to state 4
+    type                           shift and go to state 5
+
+state 3
+
+    (3) stmt_list -> empty .
+
+    ID              reduce using rule 3 (stmt_list -> empty .)
+    IF              reduce using rule 3 (stmt_list -> empty .)
+    WHILE           reduce using rule 3 (stmt_list -> empty .)
+    READ            reduce using rule 3 (stmt_list -> empty .)
+    PRINT           reduce using rule 3 (stmt_list -> empty .)
+    error           reduce using rule 3 (stmt_list -> empty .)
+    TYPE_INT        reduce using rule 3 (stmt_list -> empty .)
+    TYPE_FLOAT      reduce using rule 3 (stmt_list -> empty .)
+    TYPE_BOOL       reduce using rule 3 (stmt_list -> empty .)
+    $end            reduce using rule 3 (stmt_list -> empty .)
+    RBRACE          reduce using rule 3 (stmt_list -> empty .)
+
+
+state 4
+
+    (2) stmt_list -> stmt_list stmt .
+
+    ID              reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    IF              reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    WHILE           reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    READ            reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    PRINT           reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    error           reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    TYPE_INT        reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    TYPE_FLOAT      reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    TYPE_BOOL       reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    $end            reduce using rule 2 (stmt_list -> stmt_list stmt .)
+    RBRACE          reduce using rule 2 (stmt_list -> stmt_list stmt .)
+
+
+state 5
+
+    (8) stmt -> type . ID SEMI
+    (9) stmt -> type . ID ASSIGN expr SEMI
+
+    ID              shift and go to state 15
+
+
+state 6
+
+    (10) stmt -> ID . ASSIGN expr SEMI
+
+    ASSIGN          shift and go to state 16
+
+
+state 7
+
+    (11) stmt -> IF . LPAREN expr RPAREN block
+    (12) stmt -> IF . LPAREN expr RPAREN block ELSE block
+
+    LPAREN          shift and go to state 17
+
+
+state 8
+
+    (13) stmt -> WHILE . LPAREN expr RPAREN block
+
+    LPAREN          shift and go to state 18
+
+
+state 9
+
+    (14) stmt -> READ . LPAREN ID RPAREN SEMI
+
+    LPAREN          shift and go to state 19
+
+
+state 10
+
+    (15) stmt -> PRINT . LPAREN expr RPAREN SEMI
+
+    LPAREN          shift and go to state 20
+
+
+state 11
+
+    (16) stmt -> error . SEMI
+
+    SEMI            shift and go to state 21
+
+
+state 12
+
+    (5) type -> TYPE_INT .
+
+    ID              reduce using rule 5 (type -> TYPE_INT .)
+
+
+state 13
+
+    (6) type -> TYPE_FLOAT .
+
+    ID              reduce using rule 6 (type -> TYPE_FLOAT .)
+
+
+state 14
+
+    (7) type -> TYPE_BOOL .
+
+    ID              reduce using rule 7 (type -> TYPE_BOOL .)
+
+
+state 15
+
+    (8) stmt -> type ID . SEMI
+    (9) stmt -> type ID . ASSIGN expr SEMI
+
+    SEMI            shift and go to state 22
+    ASSIGN          shift and go to state 23
+
+
+state 16
+
+    (10) stmt -> ID ASSIGN . expr SEMI
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 25
+
+state 17
+
+    (11) stmt -> IF LPAREN . expr RPAREN block
+    (12) stmt -> IF LPAREN . expr RPAREN block ELSE block
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 33
+
+state 18
+
+    (13) stmt -> WHILE LPAREN . expr RPAREN block
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 34
+
+state 19
+
+    (14) stmt -> READ LPAREN . ID RPAREN SEMI
+
+    ID              shift and go to state 35
+
+
+state 20
+
+    (15) stmt -> PRINT LPAREN . expr RPAREN SEMI
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 36
+
+state 21
+
+    (16) stmt -> error SEMI .
+
+    ID              reduce using rule 16 (stmt -> error SEMI .)
+    IF              reduce using rule 16 (stmt -> error SEMI .)
+    WHILE           reduce using rule 16 (stmt -> error SEMI .)
+    READ            reduce using rule 16 (stmt -> error SEMI .)
+    PRINT           reduce using rule 16 (stmt -> error SEMI .)
+    error           reduce using rule 16 (stmt -> error SEMI .)
+    TYPE_INT        reduce using rule 16 (stmt -> error SEMI .)
+    TYPE_FLOAT      reduce using rule 16 (stmt -> error SEMI .)
+    TYPE_BOOL       reduce using rule 16 (stmt -> error SEMI .)
+    $end            reduce using rule 16 (stmt -> error SEMI .)
+    RBRACE          reduce using rule 16 (stmt -> error SEMI .)
+
+
+state 22
+
+    (8) stmt -> type ID SEMI .
+
+    ID              reduce using rule 8 (stmt -> type ID SEMI .)
+    IF              reduce using rule 8 (stmt -> type ID SEMI .)
+    WHILE           reduce using rule 8 (stmt -> type ID SEMI .)
+    READ            reduce using rule 8 (stmt -> type ID SEMI .)
+    PRINT           reduce using rule 8 (stmt -> type ID SEMI .)
+    error           reduce using rule 8 (stmt -> type ID SEMI .)
+    TYPE_INT        reduce using rule 8 (stmt -> type ID SEMI .)
+    TYPE_FLOAT      reduce using rule 8 (stmt -> type ID SEMI .)
+    TYPE_BOOL       reduce using rule 8 (stmt -> type ID SEMI .)
+    $end            reduce using rule 8 (stmt -> type ID SEMI .)
+    RBRACE          reduce using rule 8 (stmt -> type ID SEMI .)
+
+
+state 23
+
+    (9) stmt -> type ID ASSIGN . expr SEMI
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 37
+
+state 24
+
+    (38) expr -> ID .
+
+    SEMI            reduce using rule 38 (expr -> ID .)
+    OR              reduce using rule 38 (expr -> ID .)
+    AND             reduce using rule 38 (expr -> ID .)
+    EQ              reduce using rule 38 (expr -> ID .)
+    NEQ             reduce using rule 38 (expr -> ID .)
+    LT              reduce using rule 38 (expr -> ID .)
+    LE              reduce using rule 38 (expr -> ID .)
+    GT              reduce using rule 38 (expr -> ID .)
+    GE              reduce using rule 38 (expr -> ID .)
+    PLUS            reduce using rule 38 (expr -> ID .)
+    MINUS           reduce using rule 38 (expr -> ID .)
+    TIMES           reduce using rule 38 (expr -> ID .)
+    DIVIDE          reduce using rule 38 (expr -> ID .)
+    MOD             reduce using rule 38 (expr -> ID .)
+    RPAREN          reduce using rule 38 (expr -> ID .)
+
+
+state 25
+
+    (10) stmt -> ID ASSIGN expr . SEMI
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            shift and go to state 38
+    OR              shift and go to state 39
+    AND             shift and go to state 40
+    EQ              shift and go to state 41
+    NEQ             shift and go to state 42
+    LT              shift and go to state 43
+    LE              shift and go to state 44
+    GT              shift and go to state 45
+    GE              shift and go to state 46
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+
+state 26
+
+    (31) expr -> MINUS . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 52
+
+state 27
+
+    (32) expr -> NOT . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 53
+
+state 28
+
+    (33) expr -> LPAREN . expr RPAREN
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 54
+
+state 29
+
+    (34) expr -> INTLIT .
+
+    SEMI            reduce using rule 34 (expr -> INTLIT .)
+    OR              reduce using rule 34 (expr -> INTLIT .)
+    AND             reduce using rule 34 (expr -> INTLIT .)
+    EQ              reduce using rule 34 (expr -> INTLIT .)
+    NEQ             reduce using rule 34 (expr -> INTLIT .)
+    LT              reduce using rule 34 (expr -> INTLIT .)
+    LE              reduce using rule 34 (expr -> INTLIT .)
+    GT              reduce using rule 34 (expr -> INTLIT .)
+    GE              reduce using rule 34 (expr -> INTLIT .)
+    PLUS            reduce using rule 34 (expr -> INTLIT .)
+    MINUS           reduce using rule 34 (expr -> INTLIT .)
+    TIMES           reduce using rule 34 (expr -> INTLIT .)
+    DIVIDE          reduce using rule 34 (expr -> INTLIT .)
+    MOD             reduce using rule 34 (expr -> INTLIT .)
+    RPAREN          reduce using rule 34 (expr -> INTLIT .)
+
+
+state 30
+
+    (35) expr -> FLOATLIT .
+
+    SEMI            reduce using rule 35 (expr -> FLOATLIT .)
+    OR              reduce using rule 35 (expr -> FLOATLIT .)
+    AND             reduce using rule 35 (expr -> FLOATLIT .)
+    EQ              reduce using rule 35 (expr -> FLOATLIT .)
+    NEQ             reduce using rule 35 (expr -> FLOATLIT .)
+    LT              reduce using rule 35 (expr -> FLOATLIT .)
+    LE              reduce using rule 35 (expr -> FLOATLIT .)
+    GT              reduce using rule 35 (expr -> FLOATLIT .)
+    GE              reduce using rule 35 (expr -> FLOATLIT .)
+    PLUS            reduce using rule 35 (expr -> FLOATLIT .)
+    MINUS           reduce using rule 35 (expr -> FLOATLIT .)
+    TIMES           reduce using rule 35 (expr -> FLOATLIT .)
+    DIVIDE          reduce using rule 35 (expr -> FLOATLIT .)
+    MOD             reduce using rule 35 (expr -> FLOATLIT .)
+    RPAREN          reduce using rule 35 (expr -> FLOATLIT .)
+
+
+state 31
+
+    (36) expr -> TRUE .
+
+    SEMI            reduce using rule 36 (expr -> TRUE .)
+    OR              reduce using rule 36 (expr -> TRUE .)
+    AND             reduce using rule 36 (expr -> TRUE .)
+    EQ              reduce using rule 36 (expr -> TRUE .)
+    NEQ             reduce using rule 36 (expr -> TRUE .)
+    LT              reduce using rule 36 (expr -> TRUE .)
+    LE              reduce using rule 36 (expr -> TRUE .)
+    GT              reduce using rule 36 (expr -> TRUE .)
+    GE              reduce using rule 36 (expr -> TRUE .)
+    PLUS            reduce using rule 36 (expr -> TRUE .)
+    MINUS           reduce using rule 36 (expr -> TRUE .)
+    TIMES           reduce using rule 36 (expr -> TRUE .)
+    DIVIDE          reduce using rule 36 (expr -> TRUE .)
+    MOD             reduce using rule 36 (expr -> TRUE .)
+    RPAREN          reduce using rule 36 (expr -> TRUE .)
+
+
+state 32
+
+    (37) expr -> FALSE .
+
+    SEMI            reduce using rule 37 (expr -> FALSE .)
+    OR              reduce using rule 37 (expr -> FALSE .)
+    AND             reduce using rule 37 (expr -> FALSE .)
+    EQ              reduce using rule 37 (expr -> FALSE .)
+    NEQ             reduce using rule 37 (expr -> FALSE .)
+    LT              reduce using rule 37 (expr -> FALSE .)
+    LE              reduce using rule 37 (expr -> FALSE .)
+    GT              reduce using rule 37 (expr -> FALSE .)
+    GE              reduce using rule 37 (expr -> FALSE .)
+    PLUS            reduce using rule 37 (expr -> FALSE .)
+    MINUS           reduce using rule 37 (expr -> FALSE .)
+    TIMES           reduce using rule 37 (expr -> FALSE .)
+    DIVIDE          reduce using rule 37 (expr -> FALSE .)
+    MOD             reduce using rule 37 (expr -> FALSE .)
+    RPAREN          reduce using rule 37 (expr -> FALSE .)
+
+
+state 33
+
+    (11) stmt -> IF LPAREN expr . RPAREN block
+    (12) stmt -> IF LPAREN expr . RPAREN block ELSE block
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    RPAREN          shift and go to state 55
+    OR              shift and go to state 39
+    AND             shift and go to state 40
+    EQ              shift and go to state 41
+    NEQ             shift and go to state 42
+    LT              shift and go to state 43
+    LE              shift and go to state 44
+    GT              shift and go to state 45
+    GE              shift and go to state 46
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+
+state 34
+
+    (13) stmt -> WHILE LPAREN expr . RPAREN block
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    RPAREN          shift and go to state 56
+    OR              shift and go to state 39
+    AND             shift and go to state 40
+    EQ              shift and go to state 41
+    NEQ             shift and go to state 42
+    LT              shift and go to state 43
+    LE              shift and go to state 44
+    GT              shift and go to state 45
+    GE              shift and go to state 46
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+
+state 35
+
+    (14) stmt -> READ LPAREN ID . RPAREN SEMI
+
+    RPAREN          shift and go to state 57
+
+
+state 36
+
+    (15) stmt -> PRINT LPAREN expr . RPAREN SEMI
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    RPAREN          shift and go to state 58
+    OR              shift and go to state 39
+    AND             shift and go to state 40
+    EQ              shift and go to state 41
+    NEQ             shift and go to state 42
+    LT              shift and go to state 43
+    LE              shift and go to state 44
+    GT              shift and go to state 45
+    GE              shift and go to state 46
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+
+state 37
+
+    (9) stmt -> type ID ASSIGN expr . SEMI
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            shift and go to state 59
+    OR              shift and go to state 39
+    AND             shift and go to state 40
+    EQ              shift and go to state 41
+    NEQ             shift and go to state 42
+    LT              shift and go to state 43
+    LE              shift and go to state 44
+    GT              shift and go to state 45
+    GE              shift and go to state 46
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+
+state 38
+
+    (10) stmt -> ID ASSIGN expr SEMI .
+
+    ID              reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    IF              reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    WHILE           reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    READ            reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    PRINT           reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    error           reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    TYPE_INT        reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    TYPE_FLOAT      reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    TYPE_BOOL       reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    $end            reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+    RBRACE          reduce using rule 10 (stmt -> ID ASSIGN expr SEMI .)
+
+
+state 39
+
+    (18) expr -> expr OR . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 60
+
+state 40
+
+    (19) expr -> expr AND . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 61
+
+state 41
+
+    (20) expr -> expr EQ . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 62
+
+state 42
+
+    (21) expr -> expr NEQ . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 63
+
+state 43
+
+    (22) expr -> expr LT . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 64
+
+state 44
+
+    (23) expr -> expr LE . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 65
+
+state 45
+
+    (24) expr -> expr GT . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 66
+
+state 46
+
+    (25) expr -> expr GE . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 67
+
+state 47
+
+    (26) expr -> expr PLUS . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 68
+
+state 48
+
+    (27) expr -> expr MINUS . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 69
+
+state 49
+
+    (28) expr -> expr TIMES . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 70
+
+state 50
+
+    (29) expr -> expr DIVIDE . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 71
+
+state 51
+
+    (30) expr -> expr MOD . expr
+    (18) expr -> . expr OR expr
+    (19) expr -> . expr AND expr
+    (20) expr -> . expr EQ expr
+    (21) expr -> . expr NEQ expr
+    (22) expr -> . expr LT expr
+    (23) expr -> . expr LE expr
+    (24) expr -> . expr GT expr
+    (25) expr -> . expr GE expr
+    (26) expr -> . expr PLUS expr
+    (27) expr -> . expr MINUS expr
+    (28) expr -> . expr TIMES expr
+    (29) expr -> . expr DIVIDE expr
+    (30) expr -> . expr MOD expr
+    (31) expr -> . MINUS expr
+    (32) expr -> . NOT expr
+    (33) expr -> . LPAREN expr RPAREN
+    (34) expr -> . INTLIT
+    (35) expr -> . FLOATLIT
+    (36) expr -> . TRUE
+    (37) expr -> . FALSE
+    (38) expr -> . ID
+
+    MINUS           shift and go to state 26
+    NOT             shift and go to state 27
+    LPAREN          shift and go to state 28
+    INTLIT          shift and go to state 29
+    FLOATLIT        shift and go to state 30
+    TRUE            shift and go to state 31
+    FALSE           shift and go to state 32
+    ID              shift and go to state 24
+
+    expr                           shift and go to state 72
+
+state 52
+
+    (31) expr -> MINUS expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 31 (expr -> MINUS expr .)
+    OR              reduce using rule 31 (expr -> MINUS expr .)
+    AND             reduce using rule 31 (expr -> MINUS expr .)
+    EQ              reduce using rule 31 (expr -> MINUS expr .)
+    NEQ             reduce using rule 31 (expr -> MINUS expr .)
+    LT              reduce using rule 31 (expr -> MINUS expr .)
+    LE              reduce using rule 31 (expr -> MINUS expr .)
+    GT              reduce using rule 31 (expr -> MINUS expr .)
+    GE              reduce using rule 31 (expr -> MINUS expr .)
+    PLUS            reduce using rule 31 (expr -> MINUS expr .)
+    MINUS           reduce using rule 31 (expr -> MINUS expr .)
+    TIMES           reduce using rule 31 (expr -> MINUS expr .)
+    DIVIDE          reduce using rule 31 (expr -> MINUS expr .)
+    MOD             reduce using rule 31 (expr -> MINUS expr .)
+    RPAREN          reduce using rule 31 (expr -> MINUS expr .)
+
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+  ! PLUS            [ shift and go to state 47 ]
+  ! MINUS           [ shift and go to state 48 ]
+  ! TIMES           [ shift and go to state 49 ]
+  ! DIVIDE          [ shift and go to state 50 ]
+  ! MOD             [ shift and go to state 51 ]
+
+
+state 53
+
+    (32) expr -> NOT expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 32 (expr -> NOT expr .)
+    OR              reduce using rule 32 (expr -> NOT expr .)
+    AND             reduce using rule 32 (expr -> NOT expr .)
+    EQ              reduce using rule 32 (expr -> NOT expr .)
+    NEQ             reduce using rule 32 (expr -> NOT expr .)
+    LT              reduce using rule 32 (expr -> NOT expr .)
+    LE              reduce using rule 32 (expr -> NOT expr .)
+    GT              reduce using rule 32 (expr -> NOT expr .)
+    GE              reduce using rule 32 (expr -> NOT expr .)
+    PLUS            reduce using rule 32 (expr -> NOT expr .)
+    MINUS           reduce using rule 32 (expr -> NOT expr .)
+    TIMES           reduce using rule 32 (expr -> NOT expr .)
+    DIVIDE          reduce using rule 32 (expr -> NOT expr .)
+    MOD             reduce using rule 32 (expr -> NOT expr .)
+    RPAREN          reduce using rule 32 (expr -> NOT expr .)
+
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+  ! PLUS            [ shift and go to state 47 ]
+  ! MINUS           [ shift and go to state 48 ]
+  ! TIMES           [ shift and go to state 49 ]
+  ! DIVIDE          [ shift and go to state 50 ]
+  ! MOD             [ shift and go to state 51 ]
+
+
+state 54
+
+    (33) expr -> LPAREN expr . RPAREN
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    RPAREN          shift and go to state 73
+    OR              shift and go to state 39
+    AND             shift and go to state 40
+    EQ              shift and go to state 41
+    NEQ             shift and go to state 42
+    LT              shift and go to state 43
+    LE              shift and go to state 44
+    GT              shift and go to state 45
+    GE              shift and go to state 46
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+
+state 55
+
+    (11) stmt -> IF LPAREN expr RPAREN . block
+    (12) stmt -> IF LPAREN expr RPAREN . block ELSE block
+    (17) block -> . LBRACE stmt_list RBRACE
+
+    LBRACE          shift and go to state 75
+
+    block                          shift and go to state 74
+
+state 56
+
+    (13) stmt -> WHILE LPAREN expr RPAREN . block
+    (17) block -> . LBRACE stmt_list RBRACE
+
+    LBRACE          shift and go to state 75
+
+    block                          shift and go to state 76
+
+state 57
+
+    (14) stmt -> READ LPAREN ID RPAREN . SEMI
+
+    SEMI            shift and go to state 77
+
+
+state 58
+
+    (15) stmt -> PRINT LPAREN expr RPAREN . SEMI
+
+    SEMI            shift and go to state 78
+
+
+state 59
+
+    (9) stmt -> type ID ASSIGN expr SEMI .
+
+    ID              reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    IF              reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    WHILE           reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    READ            reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    PRINT           reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    error           reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    TYPE_INT        reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    TYPE_FLOAT      reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    TYPE_BOOL       reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    $end            reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+    RBRACE          reduce using rule 9 (stmt -> type ID ASSIGN expr SEMI .)
+
+
+state 60
+
+    (18) expr -> expr OR expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 18 (expr -> expr OR expr .)
+    OR              reduce using rule 18 (expr -> expr OR expr .)
+    RPAREN          reduce using rule 18 (expr -> expr OR expr .)
+    AND             shift and go to state 40
+    EQ              shift and go to state 41
+    NEQ             shift and go to state 42
+    LT              shift and go to state 43
+    LE              shift and go to state 44
+    GT              shift and go to state 45
+    GE              shift and go to state 46
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! AND             [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! EQ              [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! NEQ             [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! LT              [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! LE              [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! GT              [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! GE              [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! PLUS            [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! MINUS           [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! TIMES           [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! DIVIDE          [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! MOD             [ reduce using rule 18 (expr -> expr OR expr .) ]
+  ! OR              [ shift and go to state 39 ]
+
+
+state 61
+
+    (19) expr -> expr AND expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 19 (expr -> expr AND expr .)
+    OR              reduce using rule 19 (expr -> expr AND expr .)
+    AND             reduce using rule 19 (expr -> expr AND expr .)
+    RPAREN          reduce using rule 19 (expr -> expr AND expr .)
+    EQ              shift and go to state 41
+    NEQ             shift and go to state 42
+    LT              shift and go to state 43
+    LE              shift and go to state 44
+    GT              shift and go to state 45
+    GE              shift and go to state 46
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! EQ              [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! NEQ             [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! LT              [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! LE              [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! GT              [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! GE              [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! PLUS            [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! MINUS           [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! TIMES           [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! DIVIDE          [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! MOD             [ reduce using rule 19 (expr -> expr AND expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+
+
+state 62
+
+    (20) expr -> expr EQ expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 20 (expr -> expr EQ expr .)
+    OR              reduce using rule 20 (expr -> expr EQ expr .)
+    AND             reduce using rule 20 (expr -> expr EQ expr .)
+    EQ              reduce using rule 20 (expr -> expr EQ expr .)
+    NEQ             reduce using rule 20 (expr -> expr EQ expr .)
+    LT              reduce using rule 20 (expr -> expr EQ expr .)
+    LE              reduce using rule 20 (expr -> expr EQ expr .)
+    GT              reduce using rule 20 (expr -> expr EQ expr .)
+    GE              reduce using rule 20 (expr -> expr EQ expr .)
+    RPAREN          reduce using rule 20 (expr -> expr EQ expr .)
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! PLUS            [ reduce using rule 20 (expr -> expr EQ expr .) ]
+  ! MINUS           [ reduce using rule 20 (expr -> expr EQ expr .) ]
+  ! TIMES           [ reduce using rule 20 (expr -> expr EQ expr .) ]
+  ! DIVIDE          [ reduce using rule 20 (expr -> expr EQ expr .) ]
+  ! MOD             [ reduce using rule 20 (expr -> expr EQ expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+
+
+state 63
+
+    (21) expr -> expr NEQ expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 21 (expr -> expr NEQ expr .)
+    OR              reduce using rule 21 (expr -> expr NEQ expr .)
+    AND             reduce using rule 21 (expr -> expr NEQ expr .)
+    EQ              reduce using rule 21 (expr -> expr NEQ expr .)
+    NEQ             reduce using rule 21 (expr -> expr NEQ expr .)
+    LT              reduce using rule 21 (expr -> expr NEQ expr .)
+    LE              reduce using rule 21 (expr -> expr NEQ expr .)
+    GT              reduce using rule 21 (expr -> expr NEQ expr .)
+    GE              reduce using rule 21 (expr -> expr NEQ expr .)
+    RPAREN          reduce using rule 21 (expr -> expr NEQ expr .)
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! PLUS            [ reduce using rule 21 (expr -> expr NEQ expr .) ]
+  ! MINUS           [ reduce using rule 21 (expr -> expr NEQ expr .) ]
+  ! TIMES           [ reduce using rule 21 (expr -> expr NEQ expr .) ]
+  ! DIVIDE          [ reduce using rule 21 (expr -> expr NEQ expr .) ]
+  ! MOD             [ reduce using rule 21 (expr -> expr NEQ expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+
+
+state 64
+
+    (22) expr -> expr LT expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 22 (expr -> expr LT expr .)
+    OR              reduce using rule 22 (expr -> expr LT expr .)
+    AND             reduce using rule 22 (expr -> expr LT expr .)
+    EQ              reduce using rule 22 (expr -> expr LT expr .)
+    NEQ             reduce using rule 22 (expr -> expr LT expr .)
+    LT              reduce using rule 22 (expr -> expr LT expr .)
+    LE              reduce using rule 22 (expr -> expr LT expr .)
+    GT              reduce using rule 22 (expr -> expr LT expr .)
+    GE              reduce using rule 22 (expr -> expr LT expr .)
+    RPAREN          reduce using rule 22 (expr -> expr LT expr .)
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! PLUS            [ reduce using rule 22 (expr -> expr LT expr .) ]
+  ! MINUS           [ reduce using rule 22 (expr -> expr LT expr .) ]
+  ! TIMES           [ reduce using rule 22 (expr -> expr LT expr .) ]
+  ! DIVIDE          [ reduce using rule 22 (expr -> expr LT expr .) ]
+  ! MOD             [ reduce using rule 22 (expr -> expr LT expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+
+
+state 65
+
+    (23) expr -> expr LE expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 23 (expr -> expr LE expr .)
+    OR              reduce using rule 23 (expr -> expr LE expr .)
+    AND             reduce using rule 23 (expr -> expr LE expr .)
+    EQ              reduce using rule 23 (expr -> expr LE expr .)
+    NEQ             reduce using rule 23 (expr -> expr LE expr .)
+    LT              reduce using rule 23 (expr -> expr LE expr .)
+    LE              reduce using rule 23 (expr -> expr LE expr .)
+    GT              reduce using rule 23 (expr -> expr LE expr .)
+    GE              reduce using rule 23 (expr -> expr LE expr .)
+    RPAREN          reduce using rule 23 (expr -> expr LE expr .)
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! PLUS            [ reduce using rule 23 (expr -> expr LE expr .) ]
+  ! MINUS           [ reduce using rule 23 (expr -> expr LE expr .) ]
+  ! TIMES           [ reduce using rule 23 (expr -> expr LE expr .) ]
+  ! DIVIDE          [ reduce using rule 23 (expr -> expr LE expr .) ]
+  ! MOD             [ reduce using rule 23 (expr -> expr LE expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+
+
+state 66
+
+    (24) expr -> expr GT expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 24 (expr -> expr GT expr .)
+    OR              reduce using rule 24 (expr -> expr GT expr .)
+    AND             reduce using rule 24 (expr -> expr GT expr .)
+    EQ              reduce using rule 24 (expr -> expr GT expr .)
+    NEQ             reduce using rule 24 (expr -> expr GT expr .)
+    LT              reduce using rule 24 (expr -> expr GT expr .)
+    LE              reduce using rule 24 (expr -> expr GT expr .)
+    GT              reduce using rule 24 (expr -> expr GT expr .)
+    GE              reduce using rule 24 (expr -> expr GT expr .)
+    RPAREN          reduce using rule 24 (expr -> expr GT expr .)
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! PLUS            [ reduce using rule 24 (expr -> expr GT expr .) ]
+  ! MINUS           [ reduce using rule 24 (expr -> expr GT expr .) ]
+  ! TIMES           [ reduce using rule 24 (expr -> expr GT expr .) ]
+  ! DIVIDE          [ reduce using rule 24 (expr -> expr GT expr .) ]
+  ! MOD             [ reduce using rule 24 (expr -> expr GT expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+
+
+state 67
+
+    (25) expr -> expr GE expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 25 (expr -> expr GE expr .)
+    OR              reduce using rule 25 (expr -> expr GE expr .)
+    AND             reduce using rule 25 (expr -> expr GE expr .)
+    EQ              reduce using rule 25 (expr -> expr GE expr .)
+    NEQ             reduce using rule 25 (expr -> expr GE expr .)
+    LT              reduce using rule 25 (expr -> expr GE expr .)
+    LE              reduce using rule 25 (expr -> expr GE expr .)
+    GT              reduce using rule 25 (expr -> expr GE expr .)
+    GE              reduce using rule 25 (expr -> expr GE expr .)
+    RPAREN          reduce using rule 25 (expr -> expr GE expr .)
+    PLUS            shift and go to state 47
+    MINUS           shift and go to state 48
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! PLUS            [ reduce using rule 25 (expr -> expr GE expr .) ]
+  ! MINUS           [ reduce using rule 25 (expr -> expr GE expr .) ]
+  ! TIMES           [ reduce using rule 25 (expr -> expr GE expr .) ]
+  ! DIVIDE          [ reduce using rule 25 (expr -> expr GE expr .) ]
+  ! MOD             [ reduce using rule 25 (expr -> expr GE expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+
+
+state 68
+
+    (26) expr -> expr PLUS expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 26 (expr -> expr PLUS expr .)
+    OR              reduce using rule 26 (expr -> expr PLUS expr .)
+    AND             reduce using rule 26 (expr -> expr PLUS expr .)
+    EQ              reduce using rule 26 (expr -> expr PLUS expr .)
+    NEQ             reduce using rule 26 (expr -> expr PLUS expr .)
+    LT              reduce using rule 26 (expr -> expr PLUS expr .)
+    LE              reduce using rule 26 (expr -> expr PLUS expr .)
+    GT              reduce using rule 26 (expr -> expr PLUS expr .)
+    GE              reduce using rule 26 (expr -> expr PLUS expr .)
+    PLUS            reduce using rule 26 (expr -> expr PLUS expr .)
+    MINUS           reduce using rule 26 (expr -> expr PLUS expr .)
+    RPAREN          reduce using rule 26 (expr -> expr PLUS expr .)
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! TIMES           [ reduce using rule 26 (expr -> expr PLUS expr .) ]
+  ! DIVIDE          [ reduce using rule 26 (expr -> expr PLUS expr .) ]
+  ! MOD             [ reduce using rule 26 (expr -> expr PLUS expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+  ! PLUS            [ shift and go to state 47 ]
+  ! MINUS           [ shift and go to state 48 ]
+
+
+state 69
+
+    (27) expr -> expr MINUS expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 27 (expr -> expr MINUS expr .)
+    OR              reduce using rule 27 (expr -> expr MINUS expr .)
+    AND             reduce using rule 27 (expr -> expr MINUS expr .)
+    EQ              reduce using rule 27 (expr -> expr MINUS expr .)
+    NEQ             reduce using rule 27 (expr -> expr MINUS expr .)
+    LT              reduce using rule 27 (expr -> expr MINUS expr .)
+    LE              reduce using rule 27 (expr -> expr MINUS expr .)
+    GT              reduce using rule 27 (expr -> expr MINUS expr .)
+    GE              reduce using rule 27 (expr -> expr MINUS expr .)
+    PLUS            reduce using rule 27 (expr -> expr MINUS expr .)
+    MINUS           reduce using rule 27 (expr -> expr MINUS expr .)
+    RPAREN          reduce using rule 27 (expr -> expr MINUS expr .)
+    TIMES           shift and go to state 49
+    DIVIDE          shift and go to state 50
+    MOD             shift and go to state 51
+
+  ! TIMES           [ reduce using rule 27 (expr -> expr MINUS expr .) ]
+  ! DIVIDE          [ reduce using rule 27 (expr -> expr MINUS expr .) ]
+  ! MOD             [ reduce using rule 27 (expr -> expr MINUS expr .) ]
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+  ! PLUS            [ shift and go to state 47 ]
+  ! MINUS           [ shift and go to state 48 ]
+
+
+state 70
+
+    (28) expr -> expr TIMES expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 28 (expr -> expr TIMES expr .)
+    OR              reduce using rule 28 (expr -> expr TIMES expr .)
+    AND             reduce using rule 28 (expr -> expr TIMES expr .)
+    EQ              reduce using rule 28 (expr -> expr TIMES expr .)
+    NEQ             reduce using rule 28 (expr -> expr TIMES expr .)
+    LT              reduce using rule 28 (expr -> expr TIMES expr .)
+    LE              reduce using rule 28 (expr -> expr TIMES expr .)
+    GT              reduce using rule 28 (expr -> expr TIMES expr .)
+    GE              reduce using rule 28 (expr -> expr TIMES expr .)
+    PLUS            reduce using rule 28 (expr -> expr TIMES expr .)
+    MINUS           reduce using rule 28 (expr -> expr TIMES expr .)
+    TIMES           reduce using rule 28 (expr -> expr TIMES expr .)
+    DIVIDE          reduce using rule 28 (expr -> expr TIMES expr .)
+    MOD             reduce using rule 28 (expr -> expr TIMES expr .)
+    RPAREN          reduce using rule 28 (expr -> expr TIMES expr .)
+
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+  ! PLUS            [ shift and go to state 47 ]
+  ! MINUS           [ shift and go to state 48 ]
+  ! TIMES           [ shift and go to state 49 ]
+  ! DIVIDE          [ shift and go to state 50 ]
+  ! MOD             [ shift and go to state 51 ]
+
+
+state 71
+
+    (29) expr -> expr DIVIDE expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 29 (expr -> expr DIVIDE expr .)
+    OR              reduce using rule 29 (expr -> expr DIVIDE expr .)
+    AND             reduce using rule 29 (expr -> expr DIVIDE expr .)
+    EQ              reduce using rule 29 (expr -> expr DIVIDE expr .)
+    NEQ             reduce using rule 29 (expr -> expr DIVIDE expr .)
+    LT              reduce using rule 29 (expr -> expr DIVIDE expr .)
+    LE              reduce using rule 29 (expr -> expr DIVIDE expr .)
+    GT              reduce using rule 29 (expr -> expr DIVIDE expr .)
+    GE              reduce using rule 29 (expr -> expr DIVIDE expr .)
+    PLUS            reduce using rule 29 (expr -> expr DIVIDE expr .)
+    MINUS           reduce using rule 29 (expr -> expr DIVIDE expr .)
+    TIMES           reduce using rule 29 (expr -> expr DIVIDE expr .)
+    DIVIDE          reduce using rule 29 (expr -> expr DIVIDE expr .)
+    MOD             reduce using rule 29 (expr -> expr DIVIDE expr .)
+    RPAREN          reduce using rule 29 (expr -> expr DIVIDE expr .)
+
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+  ! PLUS            [ shift and go to state 47 ]
+  ! MINUS           [ shift and go to state 48 ]
+  ! TIMES           [ shift and go to state 49 ]
+  ! DIVIDE          [ shift and go to state 50 ]
+  ! MOD             [ shift and go to state 51 ]
+
+
+state 72
+
+    (30) expr -> expr MOD expr .
+    (18) expr -> expr . OR expr
+    (19) expr -> expr . AND expr
+    (20) expr -> expr . EQ expr
+    (21) expr -> expr . NEQ expr
+    (22) expr -> expr . LT expr
+    (23) expr -> expr . LE expr
+    (24) expr -> expr . GT expr
+    (25) expr -> expr . GE expr
+    (26) expr -> expr . PLUS expr
+    (27) expr -> expr . MINUS expr
+    (28) expr -> expr . TIMES expr
+    (29) expr -> expr . DIVIDE expr
+    (30) expr -> expr . MOD expr
+
+    SEMI            reduce using rule 30 (expr -> expr MOD expr .)
+    OR              reduce using rule 30 (expr -> expr MOD expr .)
+    AND             reduce using rule 30 (expr -> expr MOD expr .)
+    EQ              reduce using rule 30 (expr -> expr MOD expr .)
+    NEQ             reduce using rule 30 (expr -> expr MOD expr .)
+    LT              reduce using rule 30 (expr -> expr MOD expr .)
+    LE              reduce using rule 30 (expr -> expr MOD expr .)
+    GT              reduce using rule 30 (expr -> expr MOD expr .)
+    GE              reduce using rule 30 (expr -> expr MOD expr .)
+    PLUS            reduce using rule 30 (expr -> expr MOD expr .)
+    MINUS           reduce using rule 30 (expr -> expr MOD expr .)
+    TIMES           reduce using rule 30 (expr -> expr MOD expr .)
+    DIVIDE          reduce using rule 30 (expr -> expr MOD expr .)
+    MOD             reduce using rule 30 (expr -> expr MOD expr .)
+    RPAREN          reduce using rule 30 (expr -> expr MOD expr .)
+
+  ! OR              [ shift and go to state 39 ]
+  ! AND             [ shift and go to state 40 ]
+  ! EQ              [ shift and go to state 41 ]
+  ! NEQ             [ shift and go to state 42 ]
+  ! LT              [ shift and go to state 43 ]
+  ! LE              [ shift and go to state 44 ]
+  ! GT              [ shift and go to state 45 ]
+  ! GE              [ shift and go to state 46 ]
+  ! PLUS            [ shift and go to state 47 ]
+  ! MINUS           [ shift and go to state 48 ]
+  ! TIMES           [ shift and go to state 49 ]
+  ! DIVIDE          [ shift and go to state 50 ]
+  ! MOD             [ shift and go to state 51 ]
+
+
+state 73
+
+    (33) expr -> LPAREN expr RPAREN .
+
+    SEMI            reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    OR              reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    AND             reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    EQ              reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    NEQ             reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    LT              reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    LE              reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    GT              reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    GE              reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    PLUS            reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    MINUS           reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    TIMES           reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    DIVIDE          reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    MOD             reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+    RPAREN          reduce using rule 33 (expr -> LPAREN expr RPAREN .)
+
+
+state 74
+
+    (11) stmt -> IF LPAREN expr RPAREN block .
+    (12) stmt -> IF LPAREN expr RPAREN block . ELSE block
+
+    ID              reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    IF              reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    WHILE           reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    READ            reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    PRINT           reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    error           reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    TYPE_INT        reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    TYPE_FLOAT      reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    TYPE_BOOL       reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    $end            reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    RBRACE          reduce using rule 11 (stmt -> IF LPAREN expr RPAREN block .)
+    ELSE            shift and go to state 79
+
+
+state 75
+
+    (17) block -> LBRACE . stmt_list RBRACE
+    (2) stmt_list -> . stmt_list stmt
+    (3) stmt_list -> . empty
+    (4) empty -> .
+
+    RBRACE          reduce using rule 4 (empty -> .)
+    ID              reduce using rule 4 (empty -> .)
+    IF              reduce using rule 4 (empty -> .)
+    WHILE           reduce using rule 4 (empty -> .)
+    READ            reduce using rule 4 (empty -> .)
+    PRINT           reduce using rule 4 (empty -> .)
+    error           reduce using rule 4 (empty -> .)
+    TYPE_INT        reduce using rule 4 (empty -> .)
+    TYPE_FLOAT      reduce using rule 4 (empty -> .)
+    TYPE_BOOL       reduce using rule 4 (empty -> .)
+
+    stmt_list                      shift and go to state 80
+    empty                          shift and go to state 3
+
+state 76
+
+    (13) stmt -> WHILE LPAREN expr RPAREN block .
+
+    ID              reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    IF              reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    WHILE           reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    READ            reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    PRINT           reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    error           reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    TYPE_INT        reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    TYPE_FLOAT      reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    TYPE_BOOL       reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    $end            reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+    RBRACE          reduce using rule 13 (stmt -> WHILE LPAREN expr RPAREN block .)
+
+
+state 77
+
+    (14) stmt -> READ LPAREN ID RPAREN SEMI .
+
+    ID              reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    IF              reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    WHILE           reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    READ            reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    PRINT           reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    error           reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    TYPE_INT        reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    TYPE_FLOAT      reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    TYPE_BOOL       reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    $end            reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+    RBRACE          reduce using rule 14 (stmt -> READ LPAREN ID RPAREN SEMI .)
+
+
+state 78
+
+    (15) stmt -> PRINT LPAREN expr RPAREN SEMI .
+
+    ID              reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    IF              reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    WHILE           reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    READ            reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    PRINT           reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    error           reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    TYPE_INT        reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    TYPE_FLOAT      reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    TYPE_BOOL       reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    $end            reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+    RBRACE          reduce using rule 15 (stmt -> PRINT LPAREN expr RPAREN SEMI .)
+
+
+state 79
+
+    (12) stmt -> IF LPAREN expr RPAREN block ELSE . block
+    (17) block -> . LBRACE stmt_list RBRACE
+
+    LBRACE          shift and go to state 75
+
+    block                          shift and go to state 81
+
+state 80
+
+    (17) block -> LBRACE stmt_list . RBRACE
+    (2) stmt_list -> stmt_list . stmt
+    (8) stmt -> . type ID SEMI
+    (9) stmt -> . type ID ASSIGN expr SEMI
+    (10) stmt -> . ID ASSIGN expr SEMI
+    (11) stmt -> . IF LPAREN expr RPAREN block
+    (12) stmt -> . IF LPAREN expr RPAREN block ELSE block
+    (13) stmt -> . WHILE LPAREN expr RPAREN block
+    (14) stmt -> . READ LPAREN ID RPAREN SEMI
+    (15) stmt -> . PRINT LPAREN expr RPAREN SEMI
+    (16) stmt -> . error SEMI
+    (5) type -> . TYPE_INT
+    (6) type -> . TYPE_FLOAT
+    (7) type -> . TYPE_BOOL
+
+    RBRACE          shift and go to state 82
+    ID              shift and go to state 6
+    IF              shift and go to state 7
+    WHILE           shift and go to state 8
+    READ            shift and go to state 9
+    PRINT           shift and go to state 10
+    error           shift and go to state 11
+    TYPE_INT        shift and go to state 12
+    TYPE_FLOAT      shift and go to state 13
+    TYPE_BOOL       shift and go to state 14
+
+    stmt                           shift and go to state 4
+    type                           shift and go to state 5
+
+state 81
+
+    (12) stmt -> IF LPAREN expr RPAREN block ELSE block .
+
+    ID              reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    IF              reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    WHILE           reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    READ            reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    PRINT           reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    error           reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    TYPE_INT        reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    TYPE_FLOAT      reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    TYPE_BOOL       reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    $end            reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+    RBRACE          reduce using rule 12 (stmt -> IF LPAREN expr RPAREN block ELSE block .)
+
+
+state 82
+
+    (17) block -> LBRACE stmt_list RBRACE .
+
+    ELSE            reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    ID              reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    IF              reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    WHILE           reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    READ            reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    PRINT           reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    error           reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    TYPE_INT        reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    TYPE_FLOAT      reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    TYPE_BOOL       reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    $end            reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+    RBRACE          reduce using rule 17 (block -> LBRACE stmt_list RBRACE .)
+

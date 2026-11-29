@@ -1,0 +1,20 @@
+// Ciclos y condicionales anidados, todos los operadores
+int i = 0;
+float acc = 0.5;
+bool ok = true;
+read(i);
+while (i < 10 && !(i == 7)) {
+    if (i % 2 == 0) {
+        if (acc >= 1.5 || ok) {
+            acc = acc + i * 2 / 4;
+        } else {
+            acc = -acc;
+        }
+    } else {
+        while (acc > 100) {
+            acc = acc - 100;
+        }
+    }
+    i = i + 1;
+}
+if (i != 0) { print(acc); }
