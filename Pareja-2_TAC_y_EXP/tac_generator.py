@@ -1,5 +1,4 @@
 # tac_generator.py
-
 from ast_nodes import (ProgramNode, DeclNode, AssignNode, BinOpNode, UnaryOpNode,
                        LiteralNode, VarNode, IfNode, WhileNode, ReadNode, PrintNode)
 
@@ -28,8 +27,7 @@ class TACGenerator:
         return "\n".join(self.instructions)
 
     def visit(self, node):
-        """Despachador del patrón Visitor."""
-        if node is None:
+        if node is None: 
             return None
         method_name = f"visit_{type(node).__name__}"
         method = getattr(self, method_name, self.generic_visit)
@@ -43,15 +41,13 @@ class TACGenerator:
 
     def visit_ProgramNode(self, node):
         for stmt in node.statements:
-            self.visit(stmt)
+            if stmt is not None:  
+                self.visit(stmt)
 
     def visit_DeclNode(self, node):
-        # Si tiene inicialización (ej. int x = 5;), se traduce como asignación
         if node.expr is not None:
             val_addr = self.visit(node.expr)
             self.instructions.append(f"{node.var_name} = {val_addr}")
-        # Si es solo declaración (int x;), en TAC básico no genera instrucción
-        # a menos que se quiera inicializar a 0.
 
     def visit_AssignNode(self, node):
         val_addr = self.visit(node.expr)
@@ -61,24 +57,21 @@ class TACGenerator:
         l_else = self.new_label()
         l_end = self.new_label()
         
-        # Evaluar condición
         cond_addr = self.visit(node.cond)
-        
-        # Salto a ELSE si la condición es falsa
         self.instructions.append(f"ifFalse {cond_addr} goto {l_else}")
         
-        # Cuerpo del THEN
         for s in node.then_body:
-            self.visit(s)
+            if s is not None: 
+                self.visit(s)
             
         self.instructions.append(f"goto {l_end}")
         self.instructions.append(f"{l_else}:")
         
-        # Cuerpo del ELSE (si existe)
         if node.else_body:
             for s in node.else_body:
-                self.visit(s)
-                
+                if s is not None: 
+                    self.visit(s)
+                    
         self.instructions.append(f"{l_end}:")
 
     def visit_WhileNode(self, node):
@@ -87,13 +80,11 @@ class TACGenerator:
         
         self.instructions.append(f"{l_start}:")
         cond_addr = self.visit(node.cond)
-        
-        # Si la condición es falsa, salir del bucle
         self.instructions.append(f"ifFalse {cond_addr} goto {l_end}")
         
-        # Cuerpo del WHILE
         for s in node.body:
-            self.visit(s)
+            if s is not None: 
+                self.visit(s)
             
         self.instructions.append(f"goto {l_start}")
         self.instructions.append(f"{l_end}:")
@@ -121,9 +112,8 @@ class TACGenerator:
         return t
 
     def visit_LiteralNode(self, node):
-        # Retorna el valor literal tal cual (ej. "10", "3.5", "true")
         return str(node.value)
 
     def visit_VarNode(self, node):
-        # Retorna el nombre de la variable
+        return node.name  # <-- ESTO FALTABA EN TU CÓDIGO
         return node.name
