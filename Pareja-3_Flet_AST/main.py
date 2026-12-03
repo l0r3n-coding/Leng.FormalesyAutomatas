@@ -6,7 +6,8 @@
 
 import base64
 import os
-
+import sys
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Pareja1_lexer_parser"))
 import flet as ft
 
 from parser import parse                    # Pareja 1: ParseResult(ast, tokens, errors)
