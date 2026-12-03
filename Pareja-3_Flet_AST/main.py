@@ -1,9 +1,9 @@
-"""Interfaz gráfica de FI-Lang con Flet.
-Pareja 3: integra el parser (Pareja 1) y el visualizador AST (Pareja 2).
+#Interfaz gráfica de FI-Lang con Flet.
+#Pareja 3: integra el parser (Pareja 1) y el visualizador AST (Pareja 2).
 
-Ejecutar:  python main.py
-Requisitos: pip install flet ply graphviz   +  Graphviz instalado en el sistema (comando `dot`)
-"""
+#Ejecutar:  python main.py
+#Requisitos: pip install flet ply graphviz   +  Graphviz instalado en el sistema (comando `dot`)
+
 import base64
 import os
 
