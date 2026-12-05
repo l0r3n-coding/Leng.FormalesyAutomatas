@@ -1,6 +1,4 @@
-"""Analizador sintáctico de FI-Lang con ply.yacc 
-Pareja 1: Sanchez Carmona Irving Yael
-Nieto Cabrera David Alberto
+"""Analizador sintáctico de FI-Lang con ply.yacc (Pareja 1).
 
 Uso desde otros módulos (Pareja 2 y 3):
     from parser import parse
@@ -111,7 +109,8 @@ def p_stmt_print(p):
 
 def p_stmt_error(p):
     """stmt : error SEMI"""
-    p[0] = None  # recuperación: descarta hasta el próximo ';'
+    p.parser.errok()  # sale del modo error ya: el siguiente error SÍ se reporta
+    p[0] = None       # recuperación: descarta hasta el próximo ';'
 
 
 def p_block(p):
