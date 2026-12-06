@@ -1,3 +1,11 @@
+from pathlib import Path
+import sys
+
+CARPETA = Path(__file__).resolve().parent
+PAREJA1 = CARPETA.parent / "Pareja1_lexer_parser"
+
+sys.path.insert(0, str(PAREJA1))
+
 from ast_visualizer import render_ast_image
 
 from ast_nodes import (

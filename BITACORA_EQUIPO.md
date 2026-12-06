@@ -40,10 +40,12 @@ Nota de transparencia: los commits reales abarcan del 29 de noviembre al 5 de di
 ## Pruebas cruzadas de caja negra
 
 | Programa | Diseñó | Tokens | Errores del parser | TAC sin colapsar (Pareja 2) | Captura de Flet (Pareja 3) |
-|---|---|---|---|---|---|
-| `p1_error_1_sin_punto_coma.fi` | Pareja 1 | 47 | 1 (3:1) | Sí | [COMPLETAR] |
-| `p1_error_2_parentesis_llaves.fi` | Pareja 1 | 35 | 3 (3:11, 5:1, 8:1) | Sí | [COMPLETAR] |
-| `p1_error_3_caracter_y_anidado.fi` | Pareja 1 | 52 | 4 (léxico 3:11, 3:13, 4:11, 10:5) | Sí | [COMPLETAR] |
+|----------|--------|--------|--------------------|-----------------------------|----------------------------|
+| `p1_error_1_sin_punto_coma.fi` | Pareja 1 | 47 | 1 (3:1) | Sí |Sí, AST parcial |
+| `p1_error_2_parentesis_llaves.fi` | Pareja 1 | 35 | 3 (3:11, 5:1, 8:1) | Sí | Sí, AST parcial |
+| `p1_error_3_caracter_y_anidado.fi` | Pareja 1 | 52 | 4 (léxico 3:11, 3:13, 4:11, 10:5) | Sí | Sí, AST parcial |
+
+Evidencias de Flet: [03_capturas_flet](Pareja-3_Flet_AST/evidencias_ast/03_capturas_flet/)
 
 ## Pull Requests cruzados
 
