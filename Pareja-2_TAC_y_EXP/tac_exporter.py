@@ -1,6 +1,3 @@
-# tac_exporter.py
-
-
 def exportar_tac(tac_code: str, filename: str = "salida.tac") -> str:
     """
     Guarda el código TAC en un archivo .tac
