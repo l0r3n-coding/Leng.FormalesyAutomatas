@@ -10,7 +10,7 @@ import sys
 
 # Carpetas de las otras parejas
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Pareja1_lexer_parser"))
-sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Pareja2_tac"))   # AJUSTAR: carpeta real
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Pareja-2_TAC_EXP"))  
 
 import flet as ft
 
