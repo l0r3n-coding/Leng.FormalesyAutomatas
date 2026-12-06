@@ -34,5 +34,10 @@ python parser.py --debug
 ## Estado
 - [x] Contrato AST, lexer y parser sin conflictos
 - [x] Casos de prueba .fi
-- [ ] Pendiente: por definir con la otra persona de la pareja
+- [x] Integración probada con el generador TAC (Pareja 2) y la interfaz Flet (Pareja 3)
+- [x] Pruebas cruzadas: 3 programas .fi con errores (p1_error_1, p1_error_2, p1_error_3)
+
+## Limitaciones conocidas
+- La recuperación de errores en modo pánico puede generar errores en cascada.
+- Un error al final del archivo devuelve un programa vacío (ProgramNode([])).
 

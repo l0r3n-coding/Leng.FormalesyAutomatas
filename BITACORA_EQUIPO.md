@@ -1,0 +1,54 @@
+# Bitácora de Contratos e Interfaces (Handshake Log)
+
+Proyecto: Compilador FI-Lang con PLY, TAC y Flet. Lenguajes Formales y Autómatas (0442), UNAM FI.
+
+> Las secciones de la Pareja 1 están completas. Las marcadas con `[COMPLETAR]` las llena la pareja correspondiente.
+
+## Hitos
+
+| Hito | Entregable | Responsable | Evidencia en Git | Fecha y hora |
+|---|---|---|---|---|
+| H1 | `ast_nodes.py` (contrato del AST) | Pareja 1 | Commit `c85ddcc` (IrvingCarmona) | 29-nov-2026 11:56 |
+| H3 | `parser.py` funcional, `parser.out` sin conflictos | Pareja 1 | Commit `c85ddcc` | 29-nov-2026 11:56 |
+| H5 | Integración: parser + TAC + Flet; refinamiento de `p_error` y caso de anidamiento profundo | Pareja 1 | Commit `6c13d2c` (rama `feat/lexer-parser`) | 04-dic-2026 19:22 |
+| H6 | Release `v1.0-entrega` y paquete de evidencias | Equipo | [COMPLETAR] | [COMPLETAR] |
+
+Nota de transparencia: los commits reales abarcan del 29 de noviembre al 5 de diciembre, no una sola ventana de 6 horas. Se registran las fechas tal como aparecen en `git log`.
+
+## Contratos acordados entre parejas
+
+| Contrato | Detalle |
+|---|---|
+| Entrada del pipeline | `parse(codigo)` devuelve `ParseResult(ast, tokens, errors)` |
+| `ast` | Nunca es `None`; con errores devuelve un AST parcial o `ProgramNode([])` |
+| Bloques | `statements`, `then_body`, `else_body`, `body` son listas de nodos; `else_body` es `None` sin `else` |
+| `LiteralNode.value` | Siempre `str` con el lexema |
+| `VarNode` | Usa el atributo `name` (no `var_name`) |
+| Recorrido genérico | Todo nodo tiene `lineno`, `children()` y `label()` |
+| Errores | `CompileError(kind, message, line, column)`, con `kind` `'léxico'` o `'sintáctico'`, ordenados por línea y columna |
+
+## Bloqueos y resoluciones
+
+| # | Bloqueo | Parejas | Resolución |
+|---|---|---|---|
+| 1 | `VarNode` usa `name`; el generador TAC buscaba otro atributo y faltaba `visit_VarNode` | 1 y 2 | Se agregó `visit_VarNode` que retorna `node.name` en `tac_generator.py` |
+| 2 | La interfaz necesita errores como lista, no solo salida en consola | 1 y 3 | `p_error` guarda `CompileError` en una lista; la interfaz los lee de `res.errors` |
+| 3 | El generador TAC debe soportar ASTs parciales con errores | 1 y 2 | `parse()` nunca devuelve `None`; se probó el TAC sobre los 3 casos `p1_error_*.fi` sin excepciones |
+| 4 | Recuperación de errores repetía o ocultaba errores | 1 | `p_stmt_error` llama a `errok()` para que el siguiente error sí se reporte |
+| 5 | [COMPLETAR] | Parejas 2 y 3 | [COMPLETAR] |
+
+## Pruebas cruzadas de caja negra
+
+| Programa | Diseñó | Tokens | Errores del parser | TAC sin colapsar (Pareja 2) | Captura de Flet (Pareja 3) |
+|---|---|---|---|---|---|
+| `p1_error_1_sin_punto_coma.fi` | Pareja 1 | 47 | 1 (3:1) | Sí | [COMPLETAR] |
+| `p1_error_2_parentesis_llaves.fi` | Pareja 1 | 35 | 3 (3:11, 5:1, 8:1) | Sí | [COMPLETAR] |
+| `p1_error_3_caracter_y_anidado.fi` | Pareja 1 | 52 | 4 (léxico 3:11, 3:13, 4:11, 10:5) | Sí | [COMPLETAR] |
+
+## Pull Requests cruzados
+
+| PR | Rama | Autor | Revisó y aprobó | Estado |
+|---|---|---|---|---|
+| #2 | `feat/flet-visualizer` | Pareja 3 | [COMPLETAR] | Fusionado |
+| [COMPLETAR] | `feat/lexer-parser` | Pareja 1 | [COMPLETAR] | Pendiente |
+| [COMPLETAR] | `feat/tac-generator` | Pareja 2 | [COMPLETAR] | [COMPLETAR] |
