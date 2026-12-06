@@ -51,6 +51,6 @@ Evidencias de Flet: [03_capturas_flet](Pareja-3_Flet_AST/evidencias_ast/03_captu
 
 | PR | Rama | Autor | Revisó y aprobó | Estado |
 |---|---|---|---|---|
-| #2 | `feat/flet-visualizer` | Pareja 3 | [COMPLETAR] | Fusionado |
-| #3 | `feat/lexer-parser` | Pareja 1 | l0r3n-coding (Pareja 3), con comentario de revisión en el PR; fusionó sin aprobación formal | Fusionado el 06-dic-2026 |
-| [COMPLETAR] | `feat/tac-generator` | Pareja 2 | [COMPLETAR] | [COMPLETAR] |
+| #2 | `feat/flet-visualizer` | Pareja 3 | Alexei140602 (Pareja 2), con comentario de revisión en el PR; fusión aprobada por unanimidad | Fusionado el 04-dic-2026 |
+| #1 | `feat/lexer-parser` | Pareja 1 | l0r3n-coding (Pareja 3), con comentario de revisión en el PR; fusión aprobada por unanimidad | Fusionado el 06-dic-2026 |
+| #3 | `feat/tac-generator` | Pareja 2 | BolililloZenseido (Pareja 1), con comentario de revisión en el PR; fusión aprobada por unanimidad | Fusionado el 06-dic-2026 |
