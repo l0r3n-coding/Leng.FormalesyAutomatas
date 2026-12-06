@@ -50,5 +50,5 @@ Nota de transparencia: los commits reales abarcan del 29 de noviembre al 5 de di
 | PR | Rama | Autor | Revisó y aprobó | Estado |
 |---|---|---|---|---|
 | #2 | `feat/flet-visualizer` | Pareja 3 | [COMPLETAR] | Fusionado |
-| [COMPLETAR] | `feat/lexer-parser` | Pareja 1 | [COMPLETAR] | Pendiente |
+| #3 | `feat/lexer-parser` | Pareja 1 | l0r3n-coding (Pareja 3), con comentario de revisión en el PR; fusionó sin aprobación formal | Fusionado el 06-dic-2026 |
 | [COMPLETAR] | `feat/tac-generator` | Pareja 2 | [COMPLETAR] | [COMPLETAR] |
