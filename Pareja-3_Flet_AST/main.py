@@ -5,6 +5,7 @@
 
 import base64
 import os
+import struct
 import sys
 
 # Carpeta 
@@ -35,11 +36,29 @@ while (x > 0) {
 }
 """
 
+
+def tamano_png(data: bytes):
+    """Lee ancho y alto del encabezado IHDR del PNG."""
+    return struct.unpack(">II", data[16:24])
+
+
 def borde():
     try:
         return ft.Border.all(1, AZUL)       # Flet >= 0.80
     except AttributeError:
         return ft.border.all(1, AZUL)       # Flet < 0.80
+
+
+def margen(valor):
+    try:
+        return ft.Margin.all(valor)         # Flet >= 0.80
+    except AttributeError:
+        return ft.margin.all(valor)         # Flet < 0.80
+
+
+def icono(nombre):
+    iconos = getattr(ft, "Icons", None) or ft.icons   # Flet >= 0.80 / < 0.80
+    return getattr(iconos, nombre)
 
 
 def boton(clase, texto, **kwargs):
@@ -88,11 +107,25 @@ def main(page: ft.Page):
         imagen = ft.Image(src=PIXEL)          # Flet >= 0.80
     hay_imagen = [False]
     try:
-        imagen.fit = ft.BoxFit.NONE          # Flet >= 0.80
+        imagen.fit = ft.BoxFit.FILL          # Flet >= 0.80
     except AttributeError:
-        imagen.fit = ft.ImageFit.NONE        # Flet < 0.80
-    visor = ft.InteractiveViewer(content=imagen, min_scale=0.1, max_scale=5, expand=True)
-    vista_ast = ft.Container(visor, expand=True, border=borde(), border_radius=8, padding=5)
+        imagen.fit = ft.ImageFit.FILL        # Flet < 0.80
+
+    img_size = [1, 1]      # tamaño natural del PNG actual
+    factor = [1.0]         # factor de zoom aplicado por los botones
+
+    visor = ft.InteractiveViewer(
+        content=imagen,
+        constrained=False,              # el contenido usa su propio tamaño
+        min_scale=0.05,
+        max_scale=8,
+        boundary_margin=margen(2000),   # permite desplazarse por árboles grandes
+        expand=True,
+    )
+    vista_ast = ft.Container(
+        visor, expand=True, border=borde(), border_radius=8, padding=5,
+        clip_behavior=ft.ClipBehavior.HARD_EDGE,
+    )
 
     # vista Tokens
     tabla_tokens = ft.DataTable(
@@ -128,25 +161,61 @@ def main(page: ft.Page):
     botones["tokens"] = boton(BotonRelleno, "Tokens", on_click=lambda e: mostrar("tokens"))
     botones["errores"] = boton(BotonRelleno, "Errores", on_click=lambda e: mostrar("errores"))
 
+    # Tamaño y zoom
+    def aplicar_tamano():
+        imagen.width = img_size[0] * factor[0]
+        imagen.height = img_size[1] * factor[0]
+        imagen.update()
+
+    def ajustar(e=None):
+        """Escala la imagen para que quepa completa en el visor."""
+        ancho_disp = max((page.width or 1200) * 0.6 - 60, 200)
+        alto_disp = max((page.height or 800) - 140, 200)
+        factor[0] = min(ancho_disp / img_size[0], alto_disp / img_size[1], 1.0)
+        aplicar_tamano()
+
+    def zoom(mult):
+        def _f(e):
+            if not hay_imagen[0]:
+                return
+            factor[0] = min(max(factor[0] * mult, 0.02), 8)
+            aplicar_tamano()
+        return _f
+
+    def tamano_real(e):
+        if not hay_imagen[0]:
+            return
+        factor[0] = 1.0
+        aplicar_tamano()
+
+    def reiniciar_imagen():
+        poner_imagen(imagen, PIXEL)
+        img_size[0], img_size[1] = 1, 1
+        factor[0] = 1.0
+        imagen.width = None
+        imagen.height = None
+        hay_imagen[0] = False
+
     # Logica
     def cargar_imagen(ast):
         """Genera el PNG con el visualizador y lo muestra."""
         ruta = render_ast_image(ast)
         try:
             with open(ruta, "rb") as f:
-                b64 = base64.b64encode(f.read()).decode()
+                datos = f.read()
         finally:
             if os.path.exists(ruta):
                 os.remove(ruta)  # evita acumular PNGs
-        poner_imagen(imagen, b64)
+        img_size[0], img_size[1] = tamano_png(datos)
+        poner_imagen(imagen, base64.b64encode(datos).decode())
         hay_imagen[0] = True
+        ajustar()
 
     def on_analizar(e):
         codigo = editor.value or ""
         lista_errores.controls.clear()
         tabla_tokens.rows.clear()
-        poner_imagen(imagen, PIXEL)
-        hay_imagen[0] = False
+        reiniciar_imagen()
         aviso_extra = ""
 
         try:
@@ -193,8 +262,7 @@ def main(page: ft.Page):
         editor.value = ""
         lista_errores.controls.clear()
         tabla_tokens.rows.clear()
-        poner_imagen(imagen, PIXEL)
-        hay_imagen[0] = False
+        reiniciar_imagen()
         poner_texto(botones["errores"], "Errores")
         estado.value = "Listo."
         estado.color = None
@@ -205,6 +273,13 @@ def main(page: ft.Page):
                          style=ft.ButtonStyle(bgcolor=AZUL, color="white"))
     btn_limpiar = boton(ft.OutlinedButton, "Limpiar", on_click=on_limpiar)
 
+    barra_zoom = ft.Row([
+        ft.IconButton(icon=icono("ZOOM_IN"), tooltip="Acercar", on_click=zoom(1.25)),
+        ft.IconButton(icon=icono("ZOOM_OUT"), tooltip="Alejar", on_click=zoom(0.8)),
+        ft.IconButton(icon=icono("FIT_SCREEN"), tooltip="Ajustar a ventana", on_click=ajustar),
+        ft.IconButton(icon=icono("ZOOM_OUT_MAP"), tooltip="Tamaño real", on_click=tamano_real),
+    ], spacing=0)
+
     panel_izq = ft.Column(
         expand=2,
         controls=[editor, ft.Row([btn_analizar, btn_limpiar]), estado],
@@ -213,7 +288,7 @@ def main(page: ft.Page):
     panel_der = ft.Column(
         expand=3,
         controls=[
-            ft.Row([botones["ast"], botones["tokens"], botones["errores"]]),
+            ft.Row([botones["ast"], botones["tokens"], botones["errores"], barra_zoom]),
             ft.Column([vista_ast, vista_tokens, vista_errores], expand=True),
         ],
     )
