@@ -1,4 +1,39 @@
-* commit 2473dbfbc30d4ec7f9814cb5905e5a7d65fdbc47 (HEAD -> main, origin/main, origin/HEAD)
+* commit 7de452e4b0c421dee0dca312df5d746ddcd71b98 (HEAD -> main, origin/main, origin/HEAD)
+| Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| Date:   2026-12-06 23:28:25 -0600
+| 
+|     Agregar informe final del proyecto H6
+| 
+* commit 54436ba4eba482cb863322b5b980b1d85e15007d
+| Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| Date:   2026-12-06 22:09:14 -0600
+| 
+|     docs: registrar PR 7 en la bitacora
+|     
+|     Se documentó la integración del historial de Git y la revisión cruzada realizada por la Pareja 2 como parte del H6.
+|   
+*   commit e8f80929ac72ec33014c374c4546d0a885521bf9
+|\  Merge: ef73ebe cbc3d5d
+| | Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| | Date:   2026-12-06 22:06:28 -0600
+| | 
+| |     Merge pull request #7 from l0r3n-coding/docs/cierre-h6
+| |     
+| |     H6: agregar historial de Git como evidencia
+| | 
+| * commit cbc3d5d817723439a64df5d164ad8aaf968653d8 (origin/docs/cierre-h6, docs/cierre-h6)
+| | Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| | Date:   2026-12-07 04:02:37 +0000
+| | 
+| |     H6: agregar historial de Git como evidencia
+| | 
+* | commit ef73ebe553b60f36f1d4c7b837c4ce3ae1b337fb
+|/  Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+|   Date:   2026-12-06 22:03:16 -0600
+|   
+|       Update BITACORA_EQUIPO.md
+| 
+* commit 2473dbfbc30d4ec7f9814cb5905e5a7d65fdbc47
 | Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
 | Date:   2026-12-06 21:12:47 -0600
 | 
