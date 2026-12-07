@@ -66,5 +66,8 @@ Se registran con transparencia para que la auditoría del historial coincida con
 | Alexei140602 | 2 | Primera versión de `tac_generator.py` y `tac_exporter.py` | Antes del 06-dic-2026 (ver `git log`) |
 | Alexei140602 | 2 | Actualización de la tabla de Pull Requests de esta bitácora | 06-dic-2026 |
 | Natalinpro | 3 | Interfaz Flet: zoom y tamaño de PNG, pestaña TAC, renombrado de archivos (6 commits) | 06-dic-2026 |
+| l0r3n-coding | 3 | Eliminación del archivo innecesario `n` (commit `db79517`) | 06-dic-2026 |
+| Pareja1 | 1 | Registro del PR #3 en la bitácora (commit `43cfa0d`) | 06-dic-2026 |
+| Pareja1 | 1 | Corrección de PR, aprobaciones y cambios directos (commit `6c3979f`) | 06-dic-2026 |
 
 La rama `feat/ast-pruebas` tiene commits adicionales con la corrección de la ruta a `Pareja-2_TAC_y_EXP`; falta abrir su Pull Request y fusionarlo.
