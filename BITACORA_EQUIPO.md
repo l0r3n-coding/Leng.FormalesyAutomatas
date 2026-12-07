@@ -35,7 +35,7 @@ Nota de transparencia: los commits reales abarcan del 29 de noviembre al 5 de di
 | 2 | La interfaz necesita errores como lista, no solo salida en consola | 1 y 3 | `p_error` guarda `CompileError` en una lista; la interfaz los lee de `res.errors` |
 | 3 | El generador TAC debe soportar ASTs parciales con errores | 1 y 2 | `parse()` nunca devuelve `None`; se probó el TAC sobre los 3 casos `p1_error_*.fi` sin excepciones |
 | 4 | Recuperación de errores repetía o ocultaba errores | 1 | `p_stmt_error` llama a `errok()` para que el siguiente error sí se reporte |
-| 5 | [COMPLETAR] | Parejas 2 y 3 | [COMPLETAR] |
+| 5 | La interfaz Flet utilizaba una ruta incorrecta para importar el generador TAC. | Parejas 2 y 3 | Se corrigió la ruta a `Pareja-2_TAC_y_EXP` en `main.py`, permitiendo importar `TACGenerator`. La corrección quedó integrada mediante el PR #6. |
 
 ## Pruebas cruzadas de caja negra
 
