@@ -2,7 +2,7 @@
 
 Proyecto: Compilador FI-Lang con PLY, TAC y Flet. Lenguajes Formales y Autómatas (0442), UNAM FI.
 
-> Las secciones de la Pareja 1 están completas. Las marcadas con `[COMPLETAR]` las llena la pareja correspondiente.
+> Bitácora final de contratos, interfaces, integración y colaboración de las tres parejas del equipo.
 
 ## Hitos
 
@@ -11,9 +11,9 @@ Proyecto: Compilador FI-Lang con PLY, TAC y Flet. Lenguajes Formales y Autómata
 | H1 | `ast_nodes.py` (contrato del AST) | Pareja 1 | Commit `c85ddcc` (IrvingCarmona) | 29-nov-2026 11:56 |
 | H3 | `parser.py` funcional, `parser.out` sin conflictos | Pareja 1 | Commit `c85ddcc` | 29-nov-2026 11:56 |
 | H5 | Integración: parser + TAC + Flet; refinamiento de `p_error` y caso de anidamiento profundo | Pareja 1 | Commit `6c13d2c` (rama `feat/lexer-parser`) | 04-dic-2026 19:22 |
-| H6 | Release `v1.0-entrega` y paquete de evidencias | Equipo | [COMPLETAR] | [COMPLETAR] |
+| H6 | Release `v1.0-entrega`, informe final y paquete de evidencias | Equipo | [Release v1.0-entrega](https://github.com/l0r3n-coding/Leng.FormalesyAutomatas/releases/tag/v1.0-entrega), commit `3ac8b06` | 06-dic-2026 |
 
-Nota de transparencia: los commits reales abarcan del 29 de noviembre al 5 de diciembre, no una sola ventana de 6 horas. Se registran las fechas tal como aparecen en `git log`.
+Nota de transparencia: los commits reales abarcan del 29 de noviembre al 6 de diciembre de 2026, no una sola ventana de 6 horas. Se registran las fechas tal como aparecen en `git log`.
 
 ## Contratos acordados entre parejas
 
@@ -73,3 +73,26 @@ Se registran con transparencia para que la auditoría del historial coincida con
 | Pareja1 | 1 | Corrección de PR, aprobaciones y cambios directos (commit `6c3979f`) | 06-dic-2026 |
 
 La rama `feat/ast-pruebas` quedó integrada en `main` mediante el PR #6, incluyendo la corrección de la ruta del generador TAC, la resolución de conflictos y las evidencias adicionales. La revisión cruzada fue realizada por BolililloZenseido, de la Pareja 1, después de la fusión.
+
+## H6 — Cierre y entrega final del proyecto
+
+Se concluyó la integración de los módulos desarrollados por las tres parejas, así como las pruebas individuales y cruzadas del compilador FI-Lang.
+
+### Evidencias de entrega
+
+- [x] Integración de los módulos en la rama `main`.
+- [x] Pruebas individuales y cruzadas.
+- [x] Evidencias gráficas del AST, TAC e interfaz Flet.
+- [x] Registro de Pull Requests y revisiones cruzadas.
+- [x] Elaboración y publicación del informe final.
+- [x] Actualización del historial de Git en `evidencias/git_log.txt`.
+- [x] Creación del tag `v1.0-entrega`.
+- [x] Publicación de la release final.
+
+### Versión final
+
+- Tag: `v1.0-entrega`
+- Commit: `3ac8b06`
+- [Release final del proyecto](https://github.com/l0r3n-coding/Leng.FormalesyAutomatas/releases/tag/v1.0-entrega)
+
+Con la publicación de la release, el informe final y el paquete de evidencias, se da por concluido el hito H6 y la entrega final del proyecto.
