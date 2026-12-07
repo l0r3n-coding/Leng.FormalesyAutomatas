@@ -10,7 +10,7 @@ import sys
 
 # Carpetas de las otras parejas
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Pareja1_lexer_parser"))
-sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Pareja-2_TAC_EXP"))  
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", "Pareja-2_TAC_y_EXP"))
 
 import flet as ft
 
@@ -19,8 +19,9 @@ from ast_visualizer import render_ast_image   # devuelve la ruta de un PNG
 
 # Generador de TAC (Pareja 2). Si falla el import, la pestaña TAC lo avisa y el resto sigue funcionando.
 try:
-    from tac_generator import TACGenerator    # AJUSTAR: nombre del .py donde está la clase TACGenerator
+    from tac_generator import TACGenerator
     ERROR_IMPORT_TAC = None
+    
 except Exception as _ex:
     TACGenerator = None
     ERROR_IMPORT_TAC = str(_ex)
@@ -358,7 +359,7 @@ def main(page: ft.Page):
         controls=[
             ft.Row([botones["ast"], botones["tokens"], botones["tac"], botones["errores"], barra_zoom],
                    wrap=True),
-            ft.Column([vista_ast, vista_tokens, vista_tac, vista_errores], expand=True),
+            ft.Column([vista_ast, vista_tokens, vista_tac, vista_errores], expand=True, horizontal_alignment=ft.CrossAxisAlignment.STRETCH),
         ],
     )
 
