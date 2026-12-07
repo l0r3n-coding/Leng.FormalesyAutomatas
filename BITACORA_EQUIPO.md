@@ -49,8 +49,21 @@ Evidencias de Flet: [03_capturas_flet](Pareja-3_Flet_AST/evidencias_ast/03_captu
 
 ## Pull Requests cruzados
 
-| PR | Rama | Autor | Revisó y aprobó | Estado |
+| PR | Rama | Autor | Revisó | Estado |
 |---|---|---|---|---|
-| #2 | `feat/flet-visualizer` | Pareja 3 | [COMPLETAR] | Fusionado |
-| #3 | `feat/lexer-parser` | Pareja 1 | l0r3n-coding (Pareja 3), con comentario de revisión en el PR; fusionó sin aprobación formal | Fusionado el 06-dic-2026 |
-| [COMPLETAR] | `feat/tac-generator` | Pareja 2 | [COMPLETAR] | [COMPLETAR] |
+| #2 | `feat/flet-visualizer` | Pareja 3 | Alexei140602 (Pareja 2), según registro del equipo; sin aprobación formal en GitHub | Fusionado el 04-dic-2026 |
+| #3 | `feat/lexer-parser` | Pareja 1 | l0r3n-coding (Pareja 3), con comentario de revisión en el PR; sin aprobación formal en GitHub | Fusionado el 06-dic-2026 |
+| #4 | `feat/ast-pruebas` | Pareja 3 | BolililloZenseido (Pareja 1), con aprobación formal en GitHub y comentario de revisión | Fusionado el 06-dic-2026 |
+| #5 | `feat/tac-generator` | Pareja 2 | BolililloZenseido (Pareja 1), con aprobación formal en GitHub y comentario de revisión | Fusionado el 06-dic-2026 |
+
+## Cambios subidos directamente a `main` (sin Pull Request)
+
+Se registran con transparencia para que la auditoría del historial coincida con esta bitácora.
+
+| Autor | Pareja | Contenido | Fecha |
+|---|---|---|---|
+| Alexei140602 | 2 | Primera versión de `tac_generator.py` y `tac_exporter.py` | Antes del 06-dic-2026 (ver `git log`) |
+| Alexei140602 | 2 | Actualización de la tabla de Pull Requests de esta bitácora | 06-dic-2026 |
+| Natalinpro | 3 | Interfaz Flet: zoom y tamaño de PNG, pestaña TAC, renombrado de archivos (6 commits) | 06-dic-2026 |
+
+La rama `feat/ast-pruebas` tiene commits adicionales con la corrección de la ruta a `Pareja-2_TAC_y_EXP`; falta abrir su Pull Request y fusionarlo.

@@ -1,4 +1,3 @@
-# tac_generator.py
 from ast_nodes import (ProgramNode, DeclNode, AssignNode, BinOpNode, UnaryOpNode,
                        LiteralNode, VarNode, IfNode, WhileNode, ReadNode, PrintNode)
 
@@ -37,7 +36,7 @@ class TACGenerator:
         """Fallback por si se añade un nodo nuevo y se olvida el método."""
         raise Exception(f"No hay método visit_{type(node).__name__} en TACGenerator")
 
-    # ---------------- SENTENCIAS Y BLOQUES ----------------
+    # ---------------- bloques :D ----------------
 
     def visit_ProgramNode(self, node):
         for stmt in node.statements:
@@ -96,7 +95,7 @@ class TACGenerator:
         addr = self.visit(node.expr)
         self.instructions.append(f"print {addr}")
 
-    # ---------------- EXPRESIONES ----------------
+    # ---------------- expresiones :P ----------------
 
     def visit_BinOpNode(self, node):
         l_addr = self.visit(node.left)
@@ -115,5 +114,5 @@ class TACGenerator:
         return str(node.value)
 
     def visit_VarNode(self, node):
-        return node.name  # <-- ESTO FALTABA EN TU CÓDIGO
+        return node.name  
         return node.name
