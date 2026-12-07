@@ -70,4 +70,4 @@ Se registran con transparencia para que la auditoría del historial coincida con
 | Pareja1 | 1 | Registro del PR #3 en la bitácora (commit `43cfa0d`) | 06-dic-2026 |
 | Pareja1 | 1 | Corrección de PR, aprobaciones y cambios directos (commit `6c3979f`) | 06-dic-2026 |
 
-La rama `feat/ast-pruebas` tiene commits adicionales con la corrección de la ruta a `Pareja-2_TAC_y_EXP`; falta abrir su Pull Request y fusionarlo.
+La rama `feat/ast-pruebas` quedó integrada en `main` mediante el PR #6, incluyendo la corrección de la ruta del generador TAC, la resolución de conflictos y las evidencias adicionales. La revisión cruzada fue realizada por BolililloZenseido, de la Pareja 1, después de la fusión.
