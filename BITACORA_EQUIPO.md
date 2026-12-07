@@ -56,6 +56,7 @@ Evidencias de Flet: [03_capturas_flet](Pareja-3_Flet_AST/evidencias_ast/03_captu
 | #4 | `feat/ast-pruebas` | Pareja 3 | BolililloZenseido (Pareja 1), con aprobación formal en GitHub y comentario de revisión | Fusionado el 06-dic-2026 |
 | #5 | `feat/tac-generator` | Pareja 2 | BolililloZenseido (Pareja 1), con aprobación formal en GitHub y comentario de revisión | Fusionado el 06-dic-2026 |
 | #6 | `feat/ast-pruebas` | Pareja 3 (Natalinpro) | BolililloZenseido (Pareja 1), aprobación formal posterior a la fusión | Fusionado el 06-dic-2026, commit `715f76c` |
+| #7 | `docs/cierre-h6` | l0r3n-coding (Pareja 3) | Alexei140602 (Pareja 2), comentario de revisión | Fusionado el 06-dic-2026, commit `e8f8092` |
 
 ## Cambios subidos directamente a `main` (sin Pull Request)
 
