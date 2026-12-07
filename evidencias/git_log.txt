@@ -1,0 +1,383 @@
+* commit 2473dbfbc30d4ec7f9814cb5905e5a7d65fdbc47 (HEAD -> main, origin/main, origin/HEAD)
+| Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| Date:   2026-12-06 21:12:47 -0600
+| 
+|     Rename 06_errorlexico.fi.txt to 06_errorlexico.fi
+| 
+* commit c29d3c94b112f636ccf0e48f5a8f82187cc72761
+| Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| Date:   2026-12-06 21:12:34 -0600
+| 
+|     Rename 02_anidamiento_profundo.fi.txt to 02_anidamiento_profundo.fi
+| 
+* commit 2de7d814d52eade5b2ad62104b98c8025ff04e8b
+| Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| Date:   2026-12-06 21:12:16 -0600
+| 
+|     Add 01_factorial.fi file
+| 
+* commit b607e61a83823bf6e2a1beafd1101aff92c63afc
+| Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| Date:   2026-12-06 21:08:25 -0600
+| 
+|     Update BITACORA_EQUIPO.md
+| 
+* commit 63606c5c6cde435fbaa1b6b39a612b9404c3ff80
+| Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| Date:   2026-12-06 21:05:02 -0600
+| 
+|     Add pruebas pareja 2
+| 
+* commit 88e130ad0a3a53a41ad2567d2ad17220ac568d73
+| Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| Date:   2026-12-06 20:54:59 -0600
+| 
+|     Update BITACORA_EQUIPO.md
+|     
+|     Se actualizó el estado de integración de la rama feat/ast-pruebas y se documentó la revisión cruzada de la Pareja 1.
+| 
+* commit ccc0dd670b4f8f6ea9dde62f717e99f0ffbbd2a7
+| Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| Date:   2026-12-06 20:53:55 -0600
+| 
+|     Update BITACORA_EQUIPO.md
+|     
+|     Se documentaron los commits directos a main relacionados con la eliminación del archivo n y las actualizaciones de la bitácora del equipo.
+| 
+* commit dda9e16095c8b9390fbe790fcda5ce0193ccc5dd
+| Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| Date:   2026-12-06 20:51:31 -0600
+| 
+|     Update BITACORA_EQUIPO.md
+|     
+|     Se documentó en la bitácora el bloqueo de integración entre las parejas 2 y 3, relacionado con la ruta incorrecta del generador TAC en Flet. Se registró su solución y el PR #6 como evidencia de la corrección.
+| 
+* commit e2534070ddd2b92733ca53cf2014dc9c24ca1a9c
+| Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| Date:   2026-12-06 20:48:57 -0600
+| 
+|     Update BITACORA_EQUIPO.md
+|     
+|     Se registró el Pull Request #6
+|   
+*   commit 715f76c7cd0645851d482992bf6e8b34de1c94a2
+|\  Merge: db79517 12f237c
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-06 19:16:26 -0600
+| | 
+| |     Merge pull request #6 from l0r3n-coding/feat/ast-pruebas
+| |     
+| |     Feat/ast pruebas
+| |   
+| *   commit 12f237c709bb12a36124e0f8a72b724c302ad988 (origin/feat/ast-pruebas, feat/ast-pruebas)
+| |\  Merge: e8d030f 6c3979f
+| | | Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| | | Date:   2026-12-06 19:08:41 -0600
+| | | 
+| | |     Merge branch 'main' into feat/ast-pruebas
+| | | 
+| * | commit e8d030f18fb9c9758be22f60edc8ec49d243a39e
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:52:39 -0600
+| | | 
+| | |     Add files via upload
+| | | 
+| * | commit 77e3d33b10e95c049a159e3b2b2a3e786a43eb09
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:49:00 -0600
+| | | 
+| | |     Add files via upload
+| | | 
+| * | commit 6fd39ae915d75ae8673dcd556a628571c3813251
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:48:35 -0600
+| | | 
+| | |     Delete Pareja-3_Flet_AST/evidencias_ast/02_pruebas_integracion/TAC_error_2_parentesis_llaves.png
+| | | 
+| * | commit fbc3124c8ddea2a644ecc42b4895b3a70f2bccd0
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:48:28 -0600
+| | | 
+| | |     Delete Pareja-3_Flet_AST/evidencias_ast/02_pruebas_integracion/TAC_error_3_caracter_y_anidado.png
+| | | 
+| * | commit 2ba87a311777fe95846b000140f4cf01bd5230ac
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:48:19 -0600
+| | | 
+| | |     Delete Pareja-3_Flet_AST/evidencias_ast/02_pruebas_integracion/TAC_expresiones_complejas.png
+| | | 
+| * | commit 212271d7afe24d2b53533fb6875ce95200d95ec1
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:48:07 -0600
+| | | 
+| | |     Delete Pareja-3_Flet_AST/evidencias_ast/02_pruebas_integracion/TAC_valido_anidado_1.png
+| | | 
+| * | commit 00cef91c9e0258f8c9ea47793cb195cd41fb4787
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:47:56 -0600
+| | | 
+| | |     Delete Pareja-3_Flet_AST/evidencias_ast/02_pruebas_integracion/TAC_valido_anidado_2.png
+| | | 
+| * | commit 21ced351cc108e552713a672e09f36e8fcd58b5b
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:47:42 -0600
+| | | 
+| | |     Delete Pareja-3_Flet_AST/evidencias_ast/02_pruebas_integracion/TAC_error_1_sin_punto_coma.png
+| | | 
+| * | commit 0839deb4c7d90efcf8108e9f4c845c4d2c9d163c
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:39:26 -0600
+| | | 
+| | |     Add files via upload
+| | | 
+| * | commit 33ca4fd05e606b716549ab038df66eb4aad8c962
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:38:11 -0600
+| | | 
+| | |     Add files via upload
+| | | 
+| * | commit ea04a7a49ec400f54239e2a3988f14fc781d98c7
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:35:08 -0600
+| | | 
+| | |     Add files via upload
+| | | 
+| * | commit 1dea65c178cf1d036f3635bf62b4e7122398fd34
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:33:14 -0600
+| | | 
+| | |     Add files via upload
+| | | 
+| * | commit 41c45e5aee1f1e142154597bd4819c0c9d25e988
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:23:46 -0600
+| | | 
+| | |     Add files via upload
+| | | 
+| * | commit 1d59118c6681185b3e69cef4f1024ce063d61ec9
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 18:19:37 -0600
+| | | 
+| | |     Add files via upload
+| | | 
+| * | commit 3e174ca55d50ee18e297de33bc70739a923a7d39
+| | | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | | Date:   2026-12-06 23:47:34 +0000
+| | | 
+| | |     Integrate TAC view and update AST visualizer
+| | |     
+| | |     Added TAC view and updated related functionality.
+| | | 
+* | | commit db79517b2d939334754e01d75c2f2fd2728d161a
+| |/  Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+|/|   Date:   2026-12-06 19:10:28 -0600
+| |   
+| |       Delete Pareja-3_Flet_AST/n
+| | 
+* | commit 6c3979f148cc8ea46ee7b1985ef743f83b9ddc99
+| | Author: Pareja1 <pareja1@example.com>
+| | Date:   2026-12-07 00:35:16 +0000
+| | 
+| |     docs: corrige numeros de PR, aprobaciones y cambios directos a main en la bitacora
+| | 
+* | commit e466009b8386ec4866c9656c1b1c3c0327648dd1
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-06 23:28:57 +0000
+| | 
+| |     Update import path for Pareja-2_TAC_EXP
+| | 
+* | commit e0ad1a2fe652492fdce79007c638bb1699713154
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-06 23:24:03 +0000
+| | 
+| |     Rename gui_flilang_TAC.py to main.py
+| | 
+* | commit ec40b9b21e35e0a60f3acef0601c19171fea223c
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-06 23:23:47 +0000
+| | 
+| |     Update and rename main.py to n
+| | 
+* | commit 9490074a8d57113723f8818bbcac758a8fd03473
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-06 23:19:35 +0000
+| | 
+| |     Add graphical interface for FI-Lang with Flet
+| |     
+| |     This file implements a graphical interface for the FI-Lang language using the Flet framework. It integrates a parser, AST visualizer, and TAC viewer, providing functionalities for analyzing and visualizing code.
+| | 
+* | commit 1e740a7154ebc225a2e683ddbc562a095935f9cb
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-06 23:00:44 +0000
+| | 
+| |     Implement PNG size handling and zoom functionality
+| |     
+| |     Added functions for handling PNG image size and zoom features in the viewer.
+| |   
+* |   commit 20afd6827e71e1a0cdf64762cfb97943734e54a7
+|\ \  Merge: 23d556d 0bda8c7
+| | | Author: BolililloZenseido <kiritonieto@gmail.com>
+| | | Date:   2026-12-06 16:47:58 -0600
+| | | 
+| | |     Merge pull request #5 from l0r3n-coding/feat/tac-generator
+| | |     
+| | |     Feat/tac generator
+| | | 
+| * | commit 0bda8c79a85d2fd51b65bf7eb43630e8631081fc
+| | | Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| | | Date:   2026-12-06 16:36:52 -0600
+| | | 
+| | |     Refactor TACGenerator class and methods
+| | | 
+| * | commit f247f3fb4758dd28fdf1875114201b5e21554786
+| | | Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| | | Date:   2026-12-06 16:35:51 -0600
+| | | 
+| | |     Refactor exportar_tac function documentation
+| | | 
+* | | commit 23d556dcc2de6d995514f1804476c97b787f960d
+|/ /  Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| |   Date:   2026-12-06 16:45:21 -0600
+| |   
+| |       Update pull request details in BITACORA_EQUIPO.md
+| | 
+* | commit f34b0d9222742a4073ba6ac96438495a7da2692f
+|\| Merge: 43cfa0d 10bd6b4
+| | Author: BolililloZenseido <kiritonieto@gmail.com>
+| | Date:   2026-12-06 15:37:10 -0600
+| | 
+| |     Merge pull request #4 from l0r3n-coding/feat/ast-pruebas
+| |     
+| |     Completar pruebas cruzadas del AST y evidencias de Flet
+| | 
+| * commit 10bd6b450b3a7d58543c6532dac380b2efabbf77
+|/  Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+|   Date:   2026-12-06 19:38:00 +0000
+|   
+|       Completar pruebas cruzadas del AST y evidencias de Flet
+| 
+* commit 43cfa0d1dfca1024c155174e28d068d9ab1ab242
+| Author: Pareja1 <pareja1@example.com>
+| Date:   2026-12-06 17:49:27 +0000
+| 
+|     docs: registra PR #3 en la bitácora
+|   
+*   commit b13af061984f99bda88fd8bba85f8d90ae506a95
+|\  Merge: 395e359 3e9b189
+| | Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| | Date:   2026-12-06 11:43:57 -0600
+| | 
+| |     Merge pull request #3 from l0r3n-coding/feat/lexer-parser
+| | 
+| * commit 3e9b189cf440a8db656c2b561b5cdd4b855f8d4a (origin/feat/lexer-parser)
+| | Author: Pareja1 <pareja1@example.com>
+| | Date:   2026-12-06 17:22:06 +0000
+| | 
+| |     docs: README sin pendientes y BITACORA_EQUIPO.md (secciones de la Pareja 1)
+| | 
+| * commit a36b4a231dcb5582f7555df9c6a2f24fbf6a11d2
+| | Author: IrvingCarmona <ing.carmona.irving@gmail.com>
+| | Date:   2026-12-05 20:50:38 -0600
+| | 
+| |     docs: README de la Pareja 1
+| | 
+| * commit c7b63dc0c35c5a9d727ba2c2cdace08255300799
+| | Author: IrvingCarmona <ing.carmona.irving@gmail.com>
+| | Date:   2026-12-05 20:43:14 -0600
+| | 
+| |     docs: README de la Pareja 1
+| | 
+| * commit 6c13d2c05a01986684c87d2ff373f7b07dd4e247
+| | Author: BolililloZenseido <kiritonieto@gmail.com>
+| | Date:   2026-12-04 19:22:14 -0600
+| | 
+| |     feat: refina p_error con errok y agrega caso .fi de anidamiento profundo (H5)
+| |   
+* |   commit 395e3592b6deaa5b93175a3b3f37933e881e88f4
+|\ \  Merge: 6e14d66 d6259b7
+| |/  Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+|/|   Date:   2026-12-04 20:28:32 -0600
+| |   
+| |       Merge pull request #2 from l0r3n-coding/feat/flet-visualizer
+| |       
+| |       ADD: Visualizador AST con Graphviz y pruebas - Pareja 3
+| | 
+| * commit d6259b7ac439168abe263017cdb2fe02f2501b30
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-02 21:58:44 -0600
+| | 
+| |     Refactor main.py for Flet compatibility and clarity
+| | 
+| * commit 54b3a1bceb61e1ad27dabd7ef85182c42da6369e
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-02 21:45:20 -0600
+| | 
+| |     Add sys.path modification for module import
+| | 
+| * commit e037467ae2c8d673d915fdc2b787a5c7a1da6dae
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-02 21:07:57 -0600
+| | 
+| |     Change multi-line comments to single-line comments
+| |     
+| |     Updated comments to use single-line format.
+| | 
+| * commit 8d195287247e80836b934065f9497e15cb4a92d8
+| | Author: Natalinpro <nataliaperezgonzalez0@gmail.com>
+| | Date:   2026-12-02 21:03:59 -0600
+| | 
+| |     Add main.py for FI-Lang graphical interface
+| |     
+| |     Implement graphical interface for FI-Lang with Flet, integrating parser and AST visualizer.
+| | 
+| * commit 88602b8be4abab4de02ba70f841cf782f89ec20f
+| | Author: Lorena Martínez Pérez <l0r3n.martinez@gmail.com>
+| | Date:   2026-12-01 12:18:35 -0600
+| | 
+| |     Nombres Integrantes del Equipo
+| | 
+| * commit 730b9f22b67ae10020852e65a4de2caf845ec1c5
+| | Author: l0r3n-coding <l0r3n.martinez@gmail.com>
+| | Date:   2026-12-01 12:16:31 -0600
+| | 
+| |     Organizar archivos de la pareja 3
+| | 
+| * commit 561f532fae3d4d7370ff50e23bcb32f33f20e8ff
+| | Author: l0r3n-coding <l0r3n.martinez@gmail.com>
+| | Date:   2026-12-01 12:09:41 -0600
+| | 
+| |     ADD: Visualizador AST con Graphviz y pruebas - Pareja 3
+| | 
+* | commit 6e14d668aab42b7c963e487a8dd2b880aef10f69
+| | Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| | Date:   2026-12-02 15:30:24 -0600
+| | 
+| |     Fix agregue validaciones por si acaso
+| | 
+* | commit 347983b6ec4d588f8d83a08126936b27fc43cda7
+| | Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| | Date:   2026-12-02 12:46:24 -0600
+| | 
+| |     add Expresiones_complejas.fi
+| |     
+| |     Agrego documento adicional de prueba para procesos asignados a la pareja numero 2
+| | 
+* | commit ce7c671d52c7cb2c8e29c1e7ae148a88d12da40f
+|/  Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+|   Date:   2026-12-02 12:43:04 -0600
+|   
+|       Add expresiones complejas.fi
+|       
+|       archivo de prueba complementario para funciones del trabajo asignado a la pareja 2 :D
+| 
+* commit cb4613813c7412351e489b78d018f14ad5654b8d
+| Author: Alexei140602 <133258992+Alexei140602@users.noreply.github.com>
+| Date:   2026-11-30 23:25:22 -0600
+| 
+|     ADD_ trabajo pareja 2
+| 
+* commit c85ddcc3fe06ec9158df58343512e144eccd5967
+  Author: IrvingCarmona <ing.carmona.irving@gmail.com>
+  Date:   2026-11-29 11:56:27 -0600
+  
+      Commit 1: Lexer, parser y pruebas - Pareja 1
